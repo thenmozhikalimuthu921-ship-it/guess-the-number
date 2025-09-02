@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ta">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Find The Number 🎯</title>
+  <link rel="stylesheet" href="no.css">
+</head>
+
+<body>
+
+  <div class="box">
+    <h1>Find The Number 🎯</h1>
+    <input type="number" id="input" placeholder=" Enter the 1 to 20 ">
+    <br>
+    <button onclick="check()">check ✅</button>
+    <button onclick="repeat()">🔄 Try Again</button>
+    <p id="result"></p>
+    <p id="marks">score: 10</p>
+  </div>
+
+  <script>
+    let scretno;
+    let marks;
+
+    repeat();
+
+    function check() {
+      let number = Number(document.getElementById("input").value);
+      let result = document.getElementById("result");
+      let marksText = document.getElementById("marks");
+
+      if (marks > 0) {
+        if (number === scretno) {
+          result.innerHTML = "🎉 Congrats! Your Win.....🎉<br><img src= 'won.gif' width='100'>";
+        } else {
+          marks--;
+          if (marks === 0) {
+            result.innerHTML = "😢 You Lose!<br><img src='loss.gif' width='100'>";
+          } else if (number > scretno) {
+            result.innerText = "⬆ enter smallest number!";
+          } else {
+            result.innerText = "⬇ enter largest number!";
+          }
+        }
+      }
+      marks.innerText = "marks: " + marks;
+    }
+
+    function repeat() {
+      scretno = Math.floor(Math.random() * 10) + 1;
+      marks = 10;
+      document.getElementById("result").innerText = "";
+      document.getElementById("marks").innerText = "marks: 10";
+      document.getElementById("input").value = "";
+    }
+  </script>
+</body>
+
+</html>
